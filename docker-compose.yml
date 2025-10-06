@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  carina:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: carina-demo:latest
+    restart: "no"
+    volumes:
+      - ./carina-target:/app/target
+    environment:
+      - TEST_PROFILE=${TEST_PROFILE}
+      - MAVEN_OPTS=${MAVEN_OPTS}
+      - LOCAL_UID=${LOCAL_UID}
+      - LOCAL_GID=${LOCAL_GID}
+    command: ["sh", "-c", "mvn test -Dprofile=${TEST_PROFILE} -B"]
+    tty: false
