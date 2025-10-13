@@ -1,0 +1,14 @@
+{
+  "default": {
+    "selenium": [
+      {
+        "url": "http://selenoid:4444",
+        "name": "selenoid"
+      },
+      {
+        "url": "http://host.docker.internal:4444",
+        "name": "local-selenium"
+      }
+    ]
+  }
+}
